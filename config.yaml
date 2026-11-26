@@ -1,0 +1,121 @@
+timezone: Asia/Calcutta
+data_dir: data
+
+# Source of truth files (read at run time, edit them freely)
+content:
+  instructions_file: POST_INSTRUCTIONS.md       # author profile, writing + image rules
+  instructions_sections: [1, 2, 3, 4, 9, 10]    # profile, post types, writing, image, log, reference posts
+  image_sections: [1, 4]                        # profile + design system for the image step
+  library_file: "AI & Tech Link Library.md"     # source links, one "## N." section per track
+
+# One track per library section. Each publishes on its own weekly slot (IST).
+# The draft is made `draft_lead_hours` before the slot and sent to Telegram; when you tap
+# Approve before the slot, the bot publishes it at the slot time.
+tracks:
+  tech_news:
+    library_section: 1
+    title: "Tech news: live and current"
+    publish_day: Sun
+    publish_time: "21:00"
+    draft_lead_hours: 3
+    lookback_days: 7
+    post_types: [roundup_hacks, deep_dive, security_alert]
+    hashtags: "#AI #ArtificialIntelligence #GenerativeAI #AIAgents #TechNews #Productivity #FutureOfWork"
+    brief: >-
+      The most important tech and AI news of the past week. Start from the live feeds
+      and AI/agent news pages in the library, then confirm each story at its primary
+      source. A roundup of 3-4 items plus practical tips, or a deep dive on the biggest story.
+  ai_hacks:
+    library_section: 2
+    title: "AI tech hacks and productivity tips"
+    publish_day: Wed
+    publish_time: "21:00"
+    draft_lead_hours: 3
+    lookback_days: 30
+    post_types: [how_to, roundup_hacks, comparison_table]
+    hashtags: "#AI #Productivity #GenerativeAI #AITools #FutureOfWork #ChatGPT #Claude #WorkSmarter"
+    brief: >-
+      Practical AI productivity hacks a developer, architect or manager can use today.
+      Check the library's blogs for their newest posts, and search for fresh tips from
+      the last month. Give copy-ready prompts or concrete steps, not generic advice.
+  smb_ai_tools:
+    library_section: 3
+    title: "Building AI tools that fill small business gaps"
+    publish_day: Fri
+    publish_time: "21:00"
+    draft_lead_hours: 3
+    lookback_days: 45
+    post_types: [how_to, deep_dive, comparison_table]
+    hashtags: "#AI #SmallBusiness #AIAgents #Automation #NoCode #Entrepreneurship #GenerativeAI #Productivity"
+    brief: >-
+      How to build or use AI agents and automations that cut cost and effort or grow
+      revenue for small businesses. Use the library's build guides and revenue/cost
+      articles plus the newest posts on those sites. Concrete workflows, tools and costs.
+
+schedule:
+  token_check_time: "09:00"    # IST, daily token-expiry reminder from the bot
+  token_warn_days: 7
+  publish_check_seconds: 60    # how often the bot looks for approved posts that are due
+
+llm:
+  draft_model: claude-opus-5-5     # verified on docs.claude.com 2026-11-26
+  cheap_model: claude-haiku-5-5    # vision check of the rendered PNG
+  max_tokens: 16000                # Opus 5.5 always thinks; keep room for it
+  effort: high                     # Opus 5.5 defaults to medium
+  web_search_tool: web_search_20260209
+  web_search_max_uses: 10
+  web_fetch_tool: web_fetch_20260209   # opens the library pages to find their newest posts
+  web_fetch_max_uses: 10
+  refusal_fallback: true           # server-side fallbacks="default" on the draft model
+
+research:
+  use_claude_web_search: true
+  rss_feeds: []                    # optional extra feeds; the link library is the main source
+  max_candidates: 8
+  avoid_topics_days: 30
+
+post:
+  min_chars: 1200
+  max_chars: 1800
+  hard_limit: 3000
+  hashtags_min: 7
+  hashtags_max: 8
+  max_quote_words: 14              # "quotes under 15 words"
+  default_visibility: CONNECTIONS  # CONNECTIONS = "Connections only"; or PUBLIC
+  banned_terms: []                 # names / words that must never appear in a post
+
+linkedin:
+  api_base: https://api.linkedin.com
+  oauth_base: https://www.linkedin.com/oauth/v2
+  version: "202611"                # latest on 2026-11-26; each version lives >= 1 year
+  redirect_uri: http://localhost:8765/callback
+  scopes: [openid, profile, w_member_social]
+  image_poll_seconds: 2
+  image_poll_timeout: 60
+
+image:
+  width: 1080
+  height: 1350
+  theme: light
+  template: templates/light_base.html
+  max_bottom_gap_px: 140           # largest allowed empty band between content and footer
+
+aws:
+  region: ap-south-1
+  ssm_prefix: /autopost/
+
+# Where each run's files go (image PNG, image HTML, research.json, draft.json).
+storage:
+  backend: local                 # FLAG: local = keep files in the folders below
+                                 #       s3    = upload them to the S3 bucket below
+  # Folder for one run, relative to data_dir. Placeholders:
+  #   {date}=2026-11-29 {year}=2026 {month}=11 {day}=29 {weekday}=Sun {track}=tech_news
+  run_dir_pattern: "runs/{date}/{track}"
+  # File names; {slug} is the topic slug (with _v2, _v3 ... after "Redo image").
+  image_name_pattern: "{slug}_linkedin.png"
+  html_name_pattern: "{slug}.html"
+  s3:                            # used only when backend: s3
+    bucket: ""                   # e.g. skact-linkedin-autopost (required for s3)
+    prefix: "autopost/"          # key = prefix + run_dir_pattern + file name
+    region: null                 # null = aws.region
+    keep_local_copy: false       # true = also keep the files on disk after upload

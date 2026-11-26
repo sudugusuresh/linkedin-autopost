@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linkedin-autopost"
+version = "0.1.0"
+description = "Research -> draft -> render -> Telegram approval -> LinkedIn publish"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.0",
+    "httpx>=0.27",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "boto3>=1.34",
+    "playwright>=1.45",
+    "python-telegram-bot>=21.0",
+    "defusedxml>=0.7",
+    "tzdata",  # zoneinfo data on Windows dev machines
+    "truststore>=0.9",  # use the OS certificate store (antivirus/proxy HTTPS inspection)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "respx>=0.21", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

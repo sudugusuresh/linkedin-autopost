@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>LinkedIn image</title>
+<style>
+/* Light theme from POST_INSTRUCTIONS.md §4/§6. 1080x1350, offline: local fonts only
+   (Inter, JetBrains Mono, Noto Color Emoji), no external images, no logos, no real people.
+   Decorative shapes carry data-decor so the layout checker ignores them. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;background:#f4f5f8;font-family:"Inter","Helvetica Neue",Arial,sans-serif,"Noto Color Emoji";color:#141a2b;overflow:hidden;position:relative}
+.glow{position:absolute;border-radius:50%;filter:blur(130px)}
+.g1{width:600px;height:600px;background:#f3b48c;top:-260px;right:-180px;opacity:.45}
+.g2{width:520px;height:520px;background:#a9bcff;bottom:-240px;left:-200px;opacity:.45}
+.wrap{position:relative;padding:60px;height:100%;display:flex;flex-direction:column}
+.tag{font-size:20px;letter-spacing:4px;text-transform:uppercase;color:#c75a1e;font-weight:800}
+h1{font-size:72px;line-height:1.03;font-weight:800;margin:14px 0 10px;letter-spacing:-2px}
+h1 span{background:linear-gradient(90deg,#d9662a,#3b5bdb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:24px;color:#4a5368;line-height:1.35;margin-bottom:30px}
+.cards{display:flex;flex-direction:column;gap:14px}
+.card{display:flex;gap:20px;align-items:flex-start;background:#fff;border:1px solid #dfe3ec;border-radius:16px;padding:22px 26px;box-shadow:0 6px 18px rgba(20,30,60,.05)}
+.badge{flex:none;width:52px;height:52px;border-radius:14px;background:#fdf1e9;border:1px solid #f0cdb5;display:flex;align-items:center;justify-content:center;font-size:28px}
+.card b{font-size:28px;display:block;line-height:1.2}
+.card span{font-size:22px;color:#4a5368;line-height:1.35}
+.takeaway{margin-top:22px;background:linear-gradient(90deg,#fff4ec,#eef2ff);border:1px solid #f0cdb5;border-radius:18px;padding:22px 26px;font-size:26px;font-weight:700;color:#141a2b}
+.mono{font-family:"JetBrains Mono",Menlo,Consolas,monospace}
+.foot{margin-top:auto;padding-top:24px;display:flex;justify-content:space-between;font-size:22px;color:#6b7386;font-weight:600}
+</style></head><body>
+<div class="glow g1" data-decor></div><div class="glow g2" data-decor></div>
+<div class="wrap">
+  <div class="tag">TAG LINE · MONTH YEAR</div>
+  <h1>Headline with<br><span>gradient phrase</span></h1>
+  <div class="sub">One-line subtitle that explains the post.</div>
+  <div class="cards">
+    <div class="card"><div class="badge">⚡</div><div><b>1. Point one</b><span>Short supporting line</span></div></div>
+    <div class="card"><div class="badge">🧠</div><div><b>2. Point two</b><span>Short supporting line</span></div></div>
+  </div>
+  <div class="takeaway">💡 Optional takeaway banner near the bottom.</div>
+  <div class="foot" data-role="footer"><div>Suresh Kumar Sudugu</div><div>♻️ Repost if useful</div></div>
+</div>
+</body></html>

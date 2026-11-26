@@ -1,0 +1,10 @@
+[Unit]
+Description=Draft the tech_news track (Tech news: live and current) for Sun 21:00 IST
+
+[Timer]
+OnCalendar=Sun 18:00 Asia/Kolkata
+Persistent=true
+Unit=autopost-draft@tech_news.service
+
+[Install]
+WantedBy=timers.target

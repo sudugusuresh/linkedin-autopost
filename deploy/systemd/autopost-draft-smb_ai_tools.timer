@@ -1,0 +1,10 @@
+[Unit]
+Description=Draft the smb_ai_tools track (Building AI tools that fill small business gaps) for Fri 21:00 IST
+
+[Timer]
+OnCalendar=Fri 18:00 Asia/Kolkata
+Persistent=true
+Unit=autopost-draft@smb_ai_tools.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,28 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# private content (kept locally / copied to the server by hand; tests use tests/fixtures/)
+/POST_INSTRUCTIONS.md
+/AI & Tech Link Library.md
+
+# runtime data and outputs
+data/
+*.png
+!templates/**/*.png
+*.db
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Claude Code personal overrides and caches
+.claude/settings.local.json

@@ -1,0 +1,22 @@
+[Unit]
+Description=linkedin-autopost Telegram approval bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=autopost
+Group=autopost
+WorkingDirectory=/opt/autopost
+Environment=AUTOPOST_ENV=aws
+Environment=AWS_DEFAULT_REGION=ap-south-1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/autopost/.venv/bin/python -m autopost.bot
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

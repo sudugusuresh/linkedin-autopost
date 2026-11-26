@@ -1,0 +1,10 @@
+[Unit]
+Description=Draft the ai_hacks track (AI tech hacks and productivity tips) for Wed 21:00 IST
+
+[Timer]
+OnCalendar=Wed 18:00 Asia/Kolkata
+Persistent=true
+Unit=autopost-draft@ai_hacks.service
+
+[Install]
+WantedBy=timers.target
